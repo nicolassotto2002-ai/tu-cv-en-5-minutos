@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor de CV Profesional - Nitidez Máxima</title>
+    <style>
+        /* RESET Y SCROLL */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        body { background-color: #525659; display: flex; min-height: 100vh; overflow-y: auto; }
+
+        /* BARRA LATERAL */
+        .sidebar {
+            width: 280px; background: #2c3e50; height: 100vh; padding: 30px 20px;
+            color: white; position: fixed; left: 0; top: 0; z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+        }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 25px; border-bottom: 1px solid #3e4f5f; padding-bottom: 10px; }
+        .instrucciones { font-size: 0.85rem; color: #bdc3c7; line-height: 1.5; margin-bottom: 30px; }
+
+        .btn-descargar {
+            width: 100%; padding: 15px; background: #27ae60; color: white; border: none; 
+            border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-descargar:hover { background: #219150; }
+
+        /* CONTENEDOR DEL CV */
+        .contenedor-canvas { flex-grow: 1; margin-left: 280px; padding: 50px 0; display: flex; justify-content: center; align-items: flex-start; }
+
+        .hoja-cv { 
+            background: white; width: 210mm; height: 297mm; position: relative; 
+            box-shadow: 0 0 40px rgba(0,0,0,0.6); border-top: 15px solid #2c3e50; overflow: hidden;
+        }
+
+        .columna-gris { position: absolute; width: 33%; height: 100%; background-color: #f4f6f7; border-right: 1px solid #e0e0e0; top: 0; left: 0; z-index: 1; }
+
+        /* ELEMENTOS MÓVILES */
+        .elemento-movil { position: absolute; padding: 8px; cursor: move; z-index: 10; border: 1px solid transparent; }
+        .elemento-movil:hover { border: 1px dashed #3498db; background: rgba(52, 152, 219, 0.05); }
+
+        [contenteditable="true"] { outline: none; }
+
+        .titulo-seccion {
+            font-size: 0.85rem; font-weight: 700; color: #2c3e50; text-transform: uppercase;
+            letter-spacing: 1.5px; border-bottom: 1.5px solid #2c3e50; margin-bottom: 12px; padding-bottom: 4px;
+        }
+
+        /* FOTO */
+        .foto-container {
+            width: 170px; height: 170px; background: #d1d8e0; border-radius: 50%;
+            border: 6px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .foto-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- MAGIA PARA ELIMINAR FECHA, HORA Y TÍTULO EN PDF --- */
+        @page {
+            size: auto;   /* auto es el valor inicial */
+            margin: 0;    /* Esto elimina los encabezados y pies de página del navegador */
+        }
+
+        @media print {
+            body { background: white; overflow: visible; }
+            .sidebar { display: none; }
+            .contenedor-canvas { margin: 0; padding: 0; }
+            .hoja-cv { 
+                box-shadow: none; 
+                border-top: 15px solid #2c3e50 !important; 
+                -webkit-print-color-adjust: exact; 
+                margin: 0 auto;
+            }
+            .elemento-movil { border: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Editor Pro</h2>
+        <p class="instrucciones">
+            • <b>PDF Limpio:</b> Se eliminó la fecha y hora automática.<br>
+            • Iconos SVG para máxima nitidez.<br>
+            • Haz clic en la foto para subir la tuya.
+        </p>
+        <button class="btn-descargar" onclick="window.print()">
+            <span>📥</span> Descargar PDF Limpio
+        </button>
+    </div>
+
+    <div class="contenedor-canvas">
+        <div class="hoja-cv" id="lienzo">
+            <div class="columna-gris"></div>
+
+            <div class="elemento-movil" style="top: 50px; left: 40px;">
+                <div class="foto-container" onclick="document.getElementById('inputFoto').click()">
+                    <img id="vistaPrevia" src="https://via.placeholder.com/170?text=Subir+Foto" alt="Foto">
+                </div>
+                <input type="file" id="inputFoto" style="display: none;" accept="image/*" onchange="cargarImagen(this)">
+            </div>
+
+            <div class="elemento-movil" style="top: 60px; left: 300px; width: 450px;">
+                <p contenteditable="true" style="color: #7f8c8d; letter-spacing: 4px; font-size: 0.9rem; text-transform: uppercase;">Especialista en Sistemas</p>
+                <h1 contenteditable="true" style="font-size: 3.8rem; color: #2c3e50; line-height: 0.9; margin: 15px 0; font-weight: 800;">MARTÍN<br>VILLALBA</h1>
+            </div>
+
+            <div class="elemento-movil" style="top: 260px; left: 35px; width: 230px;">
+                <h4 class="titulo-seccion">Contacto</h4>
+                
+                <div style="display: flex; align-items: center; margin-bottom: 8px; gap: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <p contenteditable="true" style="font-size: 0.85rem; color: #34495e;">mvillalba@ejemplo.com</p>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 8px; gap: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <p contenteditable="true" style="font-size: 0.85rem; color: #34495e;">+54 11 9876 5432</p>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 8px; gap: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <p contenteditable="true" style="font-size: 0.85rem; color: #34495e;">Buenos Aires, Argentina</p>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <p contenteditable="true" style="font-size: 0.85rem; color: #34495e;">linkedin.com/in/mvillalba</p>
+                </div>
+            </div>
+
+            <div class="elemento-movil" style="top: 260px; left: 300px; width: 450px;">
+                <h4 class="titulo-seccion">Objetivo Profesional</h4>
+                <p contenteditable="true" style="font-size: 0.95rem; color: #444; line-height: 1.6; text-align: justify;">
+                    Profesional con más de 5 años de experiencia. Especializado en la optimización de procesos y desarrollo de arquitecturas escalables.
+                </p>
+            </div>
+
+            <div class="elemento-movil" style="top: 380px; left: 300px; width: 450px;">
+                <h4 class="titulo-seccion">Experiencia Laboral</h4>
+                <div style="margin-bottom: 15px;">
+                    <strong contenteditable="true" style="font-size: 1.1rem; color: #2c3e50;">DESARROLLADOR SENIOR</strong><br>
+                    <span contenteditable="true" style="font-size: 0.85rem; color: #2980b9; font-weight: bold;">Global Tech S.A. | 2020 - 2024</span>
+                    <p contenteditable="true" style="font-size: 0.9rem; color: #555; margin-top: 8px;">
+                        • Lideré el equipo de backend para la nueva plataforma educativa.<br>
+                        • Reduje los tiempos de respuesta del servidor en un 30%.
+                    </p>
+                </div>
+            </div>
+
+            <div class="elemento-movil" style="top: 550px; left: 300px; width: 450px;">
+                <h4 class="titulo-seccion">Formación Académica</h4>
+                <div style="margin-bottom: 15px;">
+                    <strong contenteditable="true" style="font-size: 1.1rem; color: #2c3e50;">INGENIERÍA EN SISTEMAS</strong><br>
+                    <span contenteditable="true" style="font-size: 0.85rem; color: #2980b9; font-weight: bold;">Universidad Tecnológica | 2015 - 2019</span>
+                    <p contenteditable="true" style="font-size: 0.9rem; color: #555; margin-top: 5px;">Mención honorífica en desarrollo de software.</p>
+                </div>
+            </div>
+
+            <div class="elemento-movil" style="top: 720px; left: 300px; width: 450px;">
+                <h4 class="titulo-seccion">Referencias Laborales</h4>
+                <div style="display: flex; gap: 40px;">
+                    <div>
+                        <strong contenteditable="true" style="font-size: 0.95rem; color: #2c3e50;">Ing. Roberto Gómez</strong><br>
+                        <p contenteditable="true" style="font-size: 0.85rem; color: #555;">CTO en Global Tech<br>Tel: +54 11 1234 5678</p>
+                    </div>
+                    <div>
+                        <strong contenteditable="true" style="font-size: 0.95rem; color: #2c3e50;">Lic. Marta Sánchez</strong><br>
+                        <p contenteditable="true" style="font-size: 0.85rem; color: #555;">RRHH Tech Solutions<br>Email: marta@tech.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="elemento-movil" style="top: 480px; left: 35px; width: 230px;">
+                <h4 class="titulo-seccion">Habilidades</h4>
+                <ul contenteditable="true" style="font-size: 0.85rem; padding-left: 15px; line-height: 2.2; color: #34495e;">
+                    <li>Liderazgo de equipos</li>
+                    <li>Python / Django</li>
+                    <li>Amazon Web Services (AWS)</li>
+                    <li>Metodologías Ágiles</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function cargarImagen(input) {
+            if (input.files && input.files[0]) {
+                const lector = new FileReader();
+                lector.onload = e => { document.getElementById('vistaPrevia').src = e.target.result; };
+                lector.readAsDataURL(input.files[0]);
+            }
+        }
+
+        let seleccionado = null;
+        let diffX = 0, diffY = 0;
+        const lienzo = document.getElementById('lienzo');
+
+        document.querySelectorAll('.elemento-movil').forEach(el => {
+            el.addEventListener('mousedown', (e) => {
+                if (e.target.isContentEditable) return;
+                seleccionado = el;
+                const rect = el.getBoundingClientRect();
+                diffX = e.clientX - rect.left;
+                diffY = e.clientY - rect.top;
+                el.style.zIndex = 1000;
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!seleccionado) return;
+            const rectLienzo = lienzo.getBoundingClientRect();
+            seleccionado.style.left = (e.clientX - rectLienzo.left - diffX) + 'px';
+            seleccionado.style.top = (e.clientY - rectLienzo.top - diffY) + 'px';
+        });
+
+        document.addEventListener('mouseup', () => { if (seleccionado) { seleccionado.style.zIndex = 10; seleccionado = null; } });
+    </script>
+</body>
+</html>

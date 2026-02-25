@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crea tu CV Profesional</title>
+    <style>
+        /* ESTILO BASE - PROFESIONAL Y LIMPIO */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .tarjeta-principal {
+            background-color: white;
+            width: 90%;
+            max-width: 1100px;
+            height: 85vh;
+            border-radius: 30px;
+            display: flex;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .contenido-izquierda {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        h1 { font-size: 3.5rem; color: #1a202c; line-height: 1.1; margin-bottom: 20px; }
+        .subtitulo { color: #718096; font-size: 1.2rem; margin-bottom: 45px; }
+
+        .boton-opcion {
+            display: flex;
+            align-items: center;
+            padding: 25px 30px;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 480px;
+        }
+
+        .boton-opcion:hover {
+            transform: translateY(-5px);
+            border-color: #3182ce;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .icono { font-size: 2.2rem; margin-right: 25px; }
+
+        .imagen-derecha {
+            flex: 1;
+            background-image: url('img/avatar.png'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .imagen-derecha::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; width: 35%; height: 100%;
+            background: linear-gradient(to right, white, transparent);
+        }
+
+        .donar { 
+            margin-top: 40px; 
+            color: #3182ce; 
+            font-size: 1rem; 
+            text-decoration: none; 
+            font-weight: 600; 
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .donar:hover { color: #2c5282; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-principal">
+        <div class="contenido-izquierda">
+            <h1>Crea tu futuro profesional en minutos</h1>
+            <p class="subtitulo">Empieza con plantillas diseñadas por expertos y destaca en tu próxima entrevista.</p>
+
+            <div class="boton-opcion" onclick="abrirEditorConAnuncio()">
+                <span class="icono">📄</span>
+                <div class="texto-boton">
+                    <strong>Crear CV</strong><br>
+                    <span style="color: #a0aec0; font-size: 0.9rem;">Comienza un diseño desde cero</span>
+                </div>
+            </div>
+
+            <a href="https://www.buymeacoffee.com/tucven5minutos" target="_blank" class="donar">
+                ☕ Apoyar el proyecto (Donar)
+            </a>
+        </div>
+
+        <div class="imagen-derecha"></div>
+    </div>
+
+    <script>
+        function abrirEditorConAnuncio() {
+            // Tu link de Adsterra ya configurado
+            const linkAnuncio = "https://www.effectivegatecpm.com/u05mnc1v?key=903f80b3ca4146ce8b89c255885f6910";
+            
+            // 1. Abre el anuncio en una pestaña nueva
+            window.open(linkAnuncio, '_blank');
+
+            // 2. Redirige la pestaña actual al editor de CV
+            // Ponemos un pequeño retraso para asegurar que el navegador permita el popup del anuncio
+            setTimeout(() => {
+                window.location.href = 'editor.html';
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
